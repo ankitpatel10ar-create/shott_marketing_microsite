@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  /* Shott Brand Colors */
+  --shott-yellow: #FFE713;
+  --shott-yellow-dark: #FFD700;
+  --shott-dark-blue: #0A1E3C;
+  --shott-navy: #1A2C4A;
+  --shott-orange: #FF6B35;
+  --shott-teal: #00B4D8;
+  --shott-pink: #FF006E;
+  --background: #ffffff;
+  --foreground: #0A1E3C;
+  
+  /* Shott Fonts */
+  --font-lato: 'Lato', sans-serif;
+  --font-oswald: 'Oswald', sans-serif;
+  --font-montserrat: 'Montserrat', sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-shott-yellow: var(--shott-yellow);
+  --color-shott-yellow-dark: var(--shott-yellow-dark);
+  --color-shott-dark-blue: var(--shott-dark-blue);
+  --color-shott-navy: var(--shott-navy);
+  --color-shott-orange: var(--shott-orange);
+  --color-shott-teal: var(--shott-teal);
+  --color-shott-pink: var(--shott-pink);
+  --font-sans: var(--font-lato);
+  --font-heading: var(--font-oswald);
+  --font-button: var(--font-montserrat);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-lato), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-oswald), sans-serif;
+  font-weight: 700;
+}
+
+/* Ticket perforation effect */
+.ticket-edge {
+  background: 
+    radial-gradient(circle at 0 0, transparent 8px, var(--shott-yellow) 8px) top left,
+    radial-gradient(circle at 100% 0, transparent 8px, var(--shott-yellow) 8px) top right,
+    radial-gradient(circle at 0 100%, transparent 8px, var(--shott-yellow) 8px) bottom left,
+    radial-gradient(circle at 100% 100%, transparent 8px, var(--shott-yellow) 8px) bottom right;
+  background-size: 51% 51%;
+  background-repeat: no-repeat;
+}
+
+.ticket-perforated {
+  background-image: 
+    repeating-linear-gradient(90deg, 
+      transparent, 
+      transparent 8px, 
+      rgba(255, 255, 255, 0.3) 8px, 
+      rgba(255, 255, 255, 0.3) 16px
+    );
+}
+
+/* Mobile-first animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out forwards;
+}
